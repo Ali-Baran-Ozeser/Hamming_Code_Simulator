@@ -5,6 +5,25 @@ let toplamUzunluk = 0;
 let hataVarMi = false;
 let animasyonCalisiyor = false;
 
+let adimCozucu = null;
+
+// Kodun butona basılana kadar durmasını sağlar
+function adimiBekle() {
+    document.getElementById('nextStepBtn').classList.remove('hidden');
+    return new Promise(function(cevap) {
+        adimCozucu = cevap;
+    });
+}
+
+// Butona tıklandığında kodu serbest bırakır
+function sonrakiAdim() {
+    if (adimCozucu != null) {
+        document.getElementById('nextStepBtn').classList.add('hidden');
+        adimCozucu(); // Beklemeyi bitir
+        adimCozucu = null;
+    }
+}
+
 // Bekleme fonksiyonu
 function bekle(saniye) {
     return new Promise(function(cevap) {
@@ -232,9 +251,9 @@ async function hesaplamayiBaslat() {
     document.getElementById('leftAllData').innerHTML = bellegiHTMLYap();
     document.getElementById('leftHammingCode').innerHTML = kontrolBitleriniHTMLYap(null);
 
-    document.getElementById('memorySubtitle').innerText = "Check (Kontrol) bitleri hesaplanıyor...";
     document.getElementById('dashboardSection').classList.remove('hidden');
-    await bekle(1000);
+    await adimiBekle();
+    document.getElementById('memorySubtitle').innerText = "Check (Kontrol) bitleri hesaplanıyor...";
 
     let xorSonucu = 0;
     let hesapEkrani = document.getElementById('calcSteps');
@@ -253,9 +272,9 @@ async function hesaplamayiBaslat() {
 
     let sonParityIkili = ikiliSistemeCevir(xorSonucu, kUzunluk);
     hesapEkrani.innerHTML = hesapEkrani.innerHTML + "<div class='calc-result'>XOR Sonucu: " + sonParityIkili + "</div>";
-    await bekle(1500);
 
-    document.getElementById('memorySubtitle').innerText = "Kontrol bitleri yerleştirildi. Hata oluşturmak için bir bite tıklayın.";
+    await adimiBekle();
+    document.getElementById('memorySubtitle').innerText = "Kontrol bitleri yerleştiriliyor...";
     
     // Kontrol bitlerinin yerine yazılması
     for (let i = 1; i <= toplamUzunluk; i = i + 1) {
@@ -275,6 +294,7 @@ async function hesaplamayiBaslat() {
             await bekle(200);
         }
     }
+    document.getElementById('memorySubtitle').innerText = "Kontrol bitleri yerleştirildi. Hata oluşturmak için bir bite tıklayın.";
 
     document.getElementById('leftAllData').innerHTML = bellegiHTMLYap();
     document.getElementById('leftHammingCode').innerHTML = kontrolBitleriniHTMLYap(sonParityIkili);
