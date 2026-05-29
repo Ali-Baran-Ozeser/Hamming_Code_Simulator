@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hamming Code Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Hamming Code Simülatörü</h1>
+    
+    <div class="input-section">
+        <select id="bitLength" onchange="uzunlukGuncelle()">
+            <option value="8">8 Bit Veri</option>
+            <option value="16">16 Bit Veri</option>
+            <option value="32">32 Bit Veri</option>
+        </select>
+        <input type="text" id="binaryInput" placeholder="Örn: 10110011" maxlength="8" oninput="sadeceSifirBir(this)">
+        <button id="startBtn" onclick="hesaplamayiBaslat()">Belleğe Yaz</button>
+    </div>
+
+    <div id="memorySection" class="memory-section hidden">
+        <h3>Bellek Bloğu</h3>
+        <p class="subtitle" id="memorySubtitle">Hesaplanıyor...</p>
+        <div id="memoryGrid" class="grid"></div>
+    </div>
+
+    <div id="dashboardSection" class="dashboard hidden">
+        
+        <div class="panel left-panel">
+            <h3>Orijinal Veri</h3>
+            <p><strong>Tüm Bellek:</strong> <br><div id="leftAllData" class="data-container">-</div></p>
+            <p><strong>Hamming Kodu:</strong> <br><div id="leftHammingCode" class="data-container">-</div></p>
+        </div>
+
+        <div class="panel center-panel">
+            <h3>Hesaplama Adımları</h3>
+            <div id="calcSteps" class="calc-box"></div>
+        </div>
+
+        <div class="panel right-panel">
+            <h3>Hata ve Düzeltme</h3>
+            <p><strong>Bozuk Veri:</strong> <br><div id="rightErrorData" class="data-container">-</div></p>
+            <p><strong>Sendrom:</strong> <span id="rightSyndrome" class="data-str">-</span></p>
+            <p><strong>Düzeltilmiş:</strong> <br><div id="rightFixedData" class="data-container">-</div></p>
+            <p><strong>Durum:</strong> <span id="rightStatus">-</span></p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
