@@ -1,3 +1,4 @@
+//Global Değişkenler
 let kelimeler = [];
 let orijinalKelimeler = [];
 let kUzunluk = 0;
@@ -377,7 +378,7 @@ async function hatayiBulVeDuzelt() {
     }
 
     let hataYeriIkili = ikiliSistemeCevir(hataYeri, kUzunluk);
-    hesapEkrani.innerHTML = hesapEkrani.innerHTML + "<div class='calc-result'>Sendrom (Hata Pozisyonu): " + hataYeriIkili + " (" + hataYeri + ")</div>";
+    hesapEkrani.innerHTML = hesapEkrani.innerHTML + "<div class='calc-result'>Sendrom: " + hataYeriIkili + " (" + hataYeri + ")</div>";
     await bekle(1500);
 
     document.getElementById('rightSyndrome').innerText = hataYeriIkili + " (" + hataYeri + ")";

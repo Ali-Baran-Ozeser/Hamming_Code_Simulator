@@ -341,6 +341,15 @@ button:disabled {
 .highlight-green .bit-value { color: #121214 !important; }
 .highlight-green .bit-binary { color: #121214 !important; }
 
+#nextStepBtn {
+    background-color: #57cc99;
+    color: #0a0a0a;
+}
+
+#nextStepBtn:hover {
+    background-color: #43a074;
+}
+
 /* Animasyonlar */
 @keyframes shake {
     0% { transform: translateX(0); }
