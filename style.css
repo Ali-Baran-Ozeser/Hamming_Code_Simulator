@@ -350,6 +350,16 @@ button:disabled {
     background-color: #43a074;
 }
 
+.input-warning {
+    text-align: center;
+    color: #f72585;
+    font-size: 0.9rem;
+    margin-top: -25px;
+    margin-bottom: 25px;
+    font-weight: bold;
+    animation: fadeIn 0.3s ease-out;
+}
+
 /* Animasyonlar */
 @keyframes shake {
     0% { transform: translateX(0); }

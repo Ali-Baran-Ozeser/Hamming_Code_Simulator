@@ -20,12 +20,12 @@ function adimiBekle() {
 function sonrakiAdim() {
     if (adimCozucu != null) {
         document.getElementById('nextStepBtn').classList.add('hidden');
-        adimCozucu(); // Beklemeyi bitir
+        adimCozucu();
         adimCozucu = null;
     }
 }
 
-// Bekleme fonksiyonu
+// Animasyonları bekleme fonksiyonu
 function bekle(saniye) {
     return new Promise(function(cevap) {
         setTimeout(cevap, saniye);
@@ -44,6 +44,7 @@ function ikininKuvvetiMi(sayi) {
 // Sadece 0 ve 1 girilmesini sağlar
 function sadeceSifirBir(kutu) {
     kutu.value = kutu.value.replace(/[^01]/g, '');
+    document.getElementById('uyariMetni').classList.add('hidden');
 }
 
 // Seçilen bit uzunluğuna göre kutu sınırını değiştirir
@@ -147,7 +148,7 @@ function kontrolBitleriniHTMLYap(xorMetni) {
     }
     
     if (xorMetni != null) {
-        html = html + "<br><span class='xor-highlight'>↳ XOR Sonucu: " + xorMetni + "</span>";
+        html = html + "<br><span class='xor-highlight'>↳" + xorMetni + "</span>";
     }
     return html;
 }
@@ -173,9 +174,13 @@ async function hesaplamayiBaslat() {
     
     let yaziDogruMu = /^[01]+$/.test(girilenYazi);
     if (girilenYazi.length != mUzunluk || yaziDogruMu == false) {
-        alert("Lütfen " + mUzunluk + " bitlik bir veri giriniz.");
+        let uyariKutusu = document.getElementById('uyariMetni');
+        uyariKutusu.innerText = "Lütfen " + mUzunluk + " bit uzunluğunda bir veri giriniz!";
+        uyariKutusu.classList.remove('hidden');
         return;
     }
+
+    document.getElementById('uyariMetni').classList.add('hidden');
 
     animasyonCalisiyor = true;
     document.getElementById('startBtn').disabled = true;
