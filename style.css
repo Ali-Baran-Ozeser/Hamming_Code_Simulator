@@ -360,6 +360,33 @@ button:disabled {
     animation: fadeIn 0.3s ease-out;
 }
 
+.flash-pink {
+    background-color: #f72585 !important;
+    border-color: #f72585 !important;
+    transition: none !important;
+}
+
+.subtitle-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.subtitle-container .subtitle {
+    grid-column: 2; 
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+#randomErrorBtn {
+    grid-column: 3;
+    justify-self: start;
+    background-color: #f72585;
+    color: #fff;
+}
+
 /* Animasyonlar */
 @keyframes shake {
     0% { transform: translateX(0); }

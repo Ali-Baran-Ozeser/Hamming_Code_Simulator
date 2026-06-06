@@ -309,6 +309,7 @@ async function hesaplamayiBaslat() {
     orijinalKelimeler = JSON.parse(JSON.stringify(kelimeler));
     animasyonCalisiyor = false;
     document.getElementById('startBtn').disabled = false;
+    document.getElementById('randomErrorBtn').classList.remove('hidden');
 }
 
 async function hataOlusturVeyaSil(index) {
@@ -318,6 +319,7 @@ async function hataOlusturVeyaSil(index) {
 
     // Zaten hata varsa sil
     if (hataVarMi == true) {
+        document.getElementById('randomErrorBtn').classList.add('hidden');
         document.getElementById('memorySubtitle').innerText = "Veri orijinal haline döndürüldü. Yeni bir hata oluşturabilirsiniz.";
         
         document.getElementById('rightErrorData').innerHTML = '-';
@@ -330,6 +332,7 @@ async function hataOlusturVeyaSil(index) {
         // Orijinal yedeği geri al
         kelimeler = JSON.parse(JSON.stringify(orijinalKelimeler));
         hataVarMi = false;
+        document.getElementById('randomErrorBtn').classList.remove('hidden');
         
         for (let i = 1; i <= toplamUzunluk; i = i + 1) {
             document.getElementById("val-" + i).innerText = kelimeler[i].deger;
@@ -361,7 +364,8 @@ async function hataOlusturVeyaSil(index) {
     
     document.getElementById('memorySubtitle').innerText = "Hata tespit (Okuma) süreci başlatıldı...";
     document.getElementById('rightErrorData').innerHTML = yanyanaYazHTML(index, '#f72585');
-    
+    document.getElementById('randomErrorBtn').classList.add('hidden');
+
     await hatayiBulVeDuzelt();
 }
 
@@ -421,4 +425,28 @@ async function hatayiBulVeDuzelt() {
     }
     
     animasyonCalisiyor = false;
+}
+
+async function rastgeleHataAnimasyonu() {
+    if (animasyonCalisiyor == true || hataVarMi == true) return;
+    
+    animasyonCalisiyor = true;
+    document.getElementById('randomErrorBtn').classList.add('hidden');
+
+    let turSayisi = 15; // Işık kaç kere yer değiştirecek
+    let rastgeleIndex = 1;
+
+    // Rulet animasyonu
+    for (let i = 0; i < turSayisi; i = i + 1) {
+        rastgeleIndex = Math.floor(Math.random() * toplamUzunluk) + 1;
+        let kutu = document.getElementById("bit-" + rastgeleIndex);
+        
+        kutu.classList.add('flash-pink');
+        await bekle(100);
+        kutu.classList.remove('flash-pink');
+    }
+
+    // Animasyon bitti, seçilen kartı kırmızı yapmak için normal fonksiyonu çağır
+    animasyonCalisiyor = false; 
+    hataOlusturVeyaSil(rastgeleIndex);
 }
