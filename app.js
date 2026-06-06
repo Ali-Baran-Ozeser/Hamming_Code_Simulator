@@ -185,6 +185,7 @@ async function hesaplamayiBaslat() {
     animasyonCalisiyor = true;
     document.getElementById('startBtn').disabled = true;
     hataVarMi = false;
+    document.getElementById('randomErrorBtn').classList.add('hidden');
 
     document.getElementById('memorySection').classList.remove('hidden');
     document.getElementById('dashboardSection').classList.add('hidden');

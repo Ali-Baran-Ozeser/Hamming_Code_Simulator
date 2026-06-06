@@ -17,16 +17,14 @@
         <input type="text" id="binaryInput" placeholder="Örn: 10110011" maxlength="8" oninput="sadeceSifirBir(this)">
         <button id="startBtn" onclick="hesaplamayiBaslat()">Belleğe Yaz</button>
         <button id="nextStepBtn" class="hidden" onclick="sonrakiAdim()">Sonraki Adım</button>
+        <button id="randomErrorBtn" class="hidden" onclick="rastgeleHataAnimasyonu()">Rastgele Hata Üret</button>    
     </div>
 
     <div id="uyariMetni" class="input-warning hidden">Lütfen geçerli uzunlukta bir veri giriniz.</div>
 
     <div id="memorySection" class="memory-section hidden">
         <h3>Bellek Bloğu</h3>
-    <div class="subtitle-container">
         <p class="subtitle" id="memorySubtitle">Hesaplanıyor...</p>
-        <button id="randomErrorBtn" class="hidden" onclick="rastgeleHataAnimasyonu()">Rastgele Boz</button>
-    </div>
         <div id="memoryGrid" class="grid"></div>
     </div>
 

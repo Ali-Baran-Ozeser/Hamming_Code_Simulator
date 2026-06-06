@@ -366,25 +366,13 @@ button:disabled {
     transition: none !important;
 }
 
-.subtitle-container {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.subtitle-container .subtitle {
-    grid-column: 2; 
-    margin-bottom: 0;
-    white-space: nowrap;
-}
-
 #randomErrorBtn {
-    grid-column: 3;
-    justify-self: start;
     background-color: #f72585;
     color: #fff;
+}
+
+#randomErrorBtn:hover {
+    background-color: #d11a6a;
 }
 
 /* Animasyonlar */
