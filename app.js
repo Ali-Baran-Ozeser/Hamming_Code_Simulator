@@ -196,6 +196,7 @@ async function hesaplamayiBaslat() {
     tablo.innerHTML = '';
 
     kUzunluk = 0;
+    // Hamming kuralı: 2^k - 1 >= m + k (k: kontrol biti sayısı, m: veri biti sayısı)
     while (Math.pow(2, kUzunluk) - 1 < mUzunluk + kUzunluk) {
         kUzunluk = kUzunluk + 1;
     }
@@ -434,10 +435,9 @@ async function rastgeleHataAnimasyonu() {
     animasyonCalisiyor = true;
     document.getElementById('randomErrorBtn').classList.add('hidden');
 
-    let turSayisi = 15; // Işık kaç kere yer değiştirecek
+    let turSayisi = 15;
     let rastgeleIndex = 1;
 
-    // Rulet animasyonu
     for (let i = 0; i < turSayisi; i = i + 1) {
         rastgeleIndex = Math.floor(Math.random() * toplamUzunluk) + 1;
         let kutu = document.getElementById("bit-" + rastgeleIndex);
@@ -447,7 +447,6 @@ async function rastgeleHataAnimasyonu() {
         kutu.classList.remove('flash-pink');
     }
 
-    // Animasyon bitti, seçilen kartı kırmızı yapmak için normal fonksiyonu çağır
     animasyonCalisiyor = false; 
     hataOlusturVeyaSil(rastgeleIndex);
 }
